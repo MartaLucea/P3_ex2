@@ -21,13 +21,13 @@
   line-height: 2.5rem;
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: #fff;
+  color: var(--color-ink);
 }
 
 .members-page__lead {
   max-width: 28rem;
   margin: 1rem auto 0;
-  color: rgba(237, 233, 254, 0.6);
+  color: var(--color-ink-muted);
 }
 
 .members-page__selected {

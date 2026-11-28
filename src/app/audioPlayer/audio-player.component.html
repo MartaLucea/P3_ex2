@@ -2,5 +2,6 @@
   <audio #audioMusical controls preload="none">
     <source [src]="'/music/' + nom + '.ogg'" type="audio/ogg" />
     <source [src]="'/music/' + nom + '.mp3'" type="audio/mpeg" />
+    <p>El teu navegador no admet l'àudio. <a [href]="'/music/' + nom + '.mp3'">Descarrega'l</a>.</p>
   </audio>
 }

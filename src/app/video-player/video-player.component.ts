@@ -25,6 +25,8 @@ export class VideoPlayerComponent implements AfterViewInit, OnChanges, OnDestroy
   }
 
   ngAfterViewInit(): void {
+    if (!this.videoRef) return;
+
     if (!('IntersectionObserver' in window)) {
       this.activateVideo();
       return;

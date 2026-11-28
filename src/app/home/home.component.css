@@ -4,30 +4,10 @@
   overflow: hidden;
 }
 
+/* Els resplendors difuminats s'han eliminat (feien aspecte "d'IA").
+   Es deixen els elements al HTML però no es pinten. */
 .hero__glow {
-  position: absolute;
-  z-index: -1;
-  border-radius: 9999px;
-  pointer-events: none;
-}
-
-.hero__glow--violet {
-  top: -8rem;
-  left: 50%;
-  width: 44rem;
-  height: 44rem;
-  transform: translateX(-50%);
-  background: rgba(124, 58, 237, 0.25);
-  filter: blur(130px);
-}
-
-.hero__glow--album {
-  top: 50%;
-  right: -10rem;
-  width: 28rem;
-  height: 28rem;
-  background: rgba(217, 70, 239, 0.2); /* sustituye por tu color "album" */
-  filter: blur(110px);
+  display: none;
 }
 
 .hero__grid {
@@ -50,28 +30,30 @@
   line-height: 0.85;
   font-weight: 800;
   letter-spacing: -0.05em;
-  filter: drop-shadow(0 0 40px rgba(139, 92, 246, 0.45));
+  color: var(--color-lilac-400);
 }
 
 .hero__korean {
   display: block;
-  margin-top: 1rem;
+  margin-top: 1.25rem;
   font-size: 1.875rem;
   line-height: 2.25rem;
   font-weight: 700;
   letter-spacing: 0.18em;
-  color: #fff;
+  color: var(--color-ink);
 }
 
 .hero__subtitle {
-  display: block;
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--color-album);
+  font-size: 0.8125rem;
   line-height: 1.25rem;
   font-weight: 500;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: rgba(196, 181, 253, 0.8);
+  color: var(--color-blue-300);
 }
 
 .stats {
@@ -83,19 +65,17 @@
 
 .stat {
   padding: 1rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-night-700);
+  border-radius: 0.5rem;
+  background: var(--color-night-900);
 }
 
 .stat__label {
   font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(196, 181, 253, 0.7);
+  color: var(--color-ink-muted);
 }
 
 .stat__value {
@@ -104,39 +84,40 @@
   font-size: 1.875rem;
   line-height: 2.25rem;
   font-weight: 800;
-  color: #fff;
+  color: var(--color-ink);
 }
 
 .stat__value--small {
   font-size: 1.5rem;
   line-height: 2rem;
+  color: var(--color-album-light);
 }
 
 .panel {
   position: relative;
   padding: 1.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 2rem;
-  background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
-  box-shadow: 0 25px 50px -12px rgba(46, 16, 101, 0.6);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-night-700);
+  border-radius: 0.75rem;
+  background: var(--color-night-900);
+  box-shadow: 6px 6px 0 var(--color-night-700);
 }
 
+/* Pestanyeta vermella al cantó superior */
 .panel__line {
   position: absolute;
   top: -1px;
-  left: 2.5rem;
-  width: 10rem;
-  height: 1px;
-  background: linear-gradient(to right, transparent, #a78bfa, transparent);
+  left: 1.75rem;
+  width: 3.5rem;
+  height: 4px;
+  background: var(--color-album);
 }
 
 .panel__text {
   margin: 0;
-  font-size: 1.125rem;
-  line-height: 2rem;
-  color: rgba(245, 243, 255, 0.85);
+  font-size: 1.0625rem;
+  line-height: 1.9rem;
+  color: var(--color-lilac-50);
+  opacity: 0.88;
 }
 
 .members {
@@ -153,11 +134,12 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.375rem 0.875rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-night-700);
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--color-night-800);
   font-size: 0.875rem;
   line-height: 1.25rem;
+  color: var(--color-ink);
 }
 
 .member__dot {
@@ -166,13 +148,14 @@
   border-radius: 9999px;
 }
 
-.member:nth-child(1) .member__dot { background: #c4b5fd; }
-.member:nth-child(2) .member__dot { background: #f0abfc; }
-.member:nth-child(3) .member__dot { background: #c084fc; }
-.member:nth-child(4) .member__dot { background: #818cf8; }
-.member:nth-child(5) .member__dot { background: #f9a8d4; }
-.member:nth-child(6) .member__dot { background: #8b5cf6; }
-.member:nth-child(7) .member__dot { background: #d946ef; }
+/* Un color per membre: lilas, blaus i el roig de l'àlbum */
+.member:nth-child(1) .member__dot { background: var(--color-lilac-300); }
+.member:nth-child(2) .member__dot { background: var(--color-blue-400); }
+.member:nth-child(3) .member__dot { background: var(--color-album); }
+.member:nth-child(4) .member__dot { background: var(--color-lilac-500); }
+.member:nth-child(5) .member__dot { background: var(--color-blue-300); }
+.member:nth-child(6) .member__dot { background: var(--color-album-light); }
+.member:nth-child(7) .member__dot { background: var(--color-lilac-400); }
 
 @media (min-width: 640px) {
   .hero__grid { padding-top: 6rem; }
@@ -188,6 +171,8 @@
   }
 
   .panel { padding: 2.5rem; }
+  .panel__line { left: 2.5rem; }
+  .panel__text { font-size: 1.125rem; }
 }
 
 @media (min-width: 1024px) {

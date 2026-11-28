@@ -7,28 +7,9 @@
   isolation: isolate;
 }
 
+/* Resplendors difuminats eliminats: el fons és pla */
 .profile__glow {
-  position: absolute;
-  z-index: -1;
-  border-radius: 9999px;
-  pointer-events: none;
-  filter: blur(110px);
-}
-
-.profile__glow--violet {
-  top: -6rem;
-  left: -6rem;
-  width: 24rem;
-  height: 24rem;
-  background: rgba(124, 58, 237, 0.25);
-}
-
-.profile__glow--album {
-  right: -5rem;
-  bottom: 0;
-  width: 20rem;
-  height: 20rem;
-  background: rgba(217, 70, 239, 0.2); 
+  display: none;
 }
 
 .profile__top {
@@ -36,6 +17,7 @@
   gap: 2rem;
 }
 
+/* ── Reproductor ──────────────────────────────────────────── */
 .player {
   display: flex;
   flex-direction: column;
@@ -43,11 +25,10 @@
   justify-content: space-between;
   gap: 1.25rem;
   padding: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 2rem;
-  background: rgba(255, 255, 255, 0.04);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-night-700);
+  border-radius: 0.75rem;
+  background: var(--color-night-900);
+  box-shadow: 6px 6px 0 var(--color-night-700);
 }
 
 .player__disc {
@@ -57,16 +38,27 @@
   aspect-ratio: 1;
 }
 
+/* El disc (anells plans) ve de l'utilitat .vinyl a styles.css */
 .player__vinyl {
   position: absolute;
   inset: 0;
+}
+
+/* Arc vermell perquè es noti que el disc gira */
+.player__vinyl::after {
+  content: '';
+  position: absolute;
+  inset: 5%;
+  border: 3px solid transparent;
+  border-top-color: var(--color-album);
   border-radius: 9999px;
-  box-shadow: 0 25px 50px -12px rgba(76, 29, 149, 0.7);
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .player__vinyl {
     animation: spin 14s linear infinite;
+    border-radius: 100%;
   }
 }
 
@@ -76,9 +68,10 @@
   left: 31%;
   width: 38%;
   height: 38%;
+  overflow: hidden;
   border-radius: 9999px;
   object-fit: cover;
-  box-shadow: 0 0 0 4px #0a0818;
+  box-shadow: 0 0 0 4px #0a0714;
 }
 
 .player__hole {
@@ -89,8 +82,8 @@
   height: 0.75rem;
   transform: translate(-50%, -50%);
   border-radius: 9999px;
-  background: #0a0818; 
-  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.4);
+  background: var(--color-night-950);
+  box-shadow: 0 0 0 2px var(--color-lilac-400);
 }
 
 .player__info {
@@ -108,7 +101,7 @@
   font-size: 1.125rem;
   line-height: 1.75rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--color-ink);
 }
 
 .profile__main {
@@ -117,20 +110,24 @@
   gap: 2rem;
 }
 
+/* ── Biografia ────────────────────────────────────────────── */
 .bio {
   height: 100%;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 2rem;
-  background: rgba(26, 21, 53, 0.8); 
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--color-night-700);
+  border-radius: 0.75rem;
+  background: var(--color-night-900);
+  box-shadow: 6px 6px 0 var(--color-night-700);
 }
 
 .bio__photo {
   position: relative;
   min-height: 20rem;
+  background: var(--color-night-700);
+  border-bottom: 1px solid var(--color-night-700);
 }
 
+/* La foto omple tot el marc, retallant per baix i mantenint la cara */
 .bio__img {
   position: absolute;
   inset: 0;
@@ -138,13 +135,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top;
+  object-position: 50% 12%;
 }
 
+/* El degradat d'enllaç foto→text s'ha substituït per una vora sòlida */
 .bio__fade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, #1a1535, transparent, transparent); 
+  display: none;
 }
 
 .bio__body {
@@ -160,20 +156,19 @@
 
 .bio__alias {
   padding: 0.25rem 0.75rem;
-  border: 1px solid rgba(167, 139, 250, 0.3);
+  border: 1px solid var(--color-lilac-600);
   border-radius: 9999px;
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 600;
   letter-spacing: 0.05em;
-  color: #ddd6fe;
+  color: var(--color-lilac-200);
 }
 
 .bio__alias--main {
-  border: 0;
-  background: linear-gradient(90deg, #8b5cf6, #d946ef); 
+  border-color: var(--color-album);
+  background: var(--color-album);
   color: #fff;
-  box-shadow: 0 10px 15px -3px rgba(124, 58, 237, 0.4), 0 4px 6px -4px rgba(124, 58, 237, 0.4);
 }
 
 .bio__name {
@@ -182,16 +177,18 @@
   font-size: 1.875rem;
   line-height: 1.25;
   font-weight: 800;
-  color: #fff;
+  color: var(--color-ink);
 }
 
 .bio__text {
   margin: 1.25rem 0 0;
   line-height: 1.75rem;
   white-space: pre-line;
-  color: rgba(237, 233, 254, 0.75);
+  color: var(--color-lilac-50);
+  opacity: 0.82;
 }
 
+/* ── Vídeo i àlbum destacat ───────────────────────────────── */
 .profile__media {
   display: grid;
   align-items: center;
@@ -202,10 +199,10 @@
 .video {
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 1.5rem;
-  background: #120e2a; 
-  box-shadow: 0 25px 50px -12px rgba(46, 16, 101, 0.6);
+  border: 1px solid var(--color-night-700);
+  border-radius: 0.75rem;
+  background: #000;
+  box-shadow: 6px 6px 0 var(--color-blue-700);
 }
 
 .featured {
@@ -214,10 +211,10 @@
   justify-content: space-between;
   overflow: hidden;
   padding: 1.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 2rem;
-  background: linear-gradient(to bottom right, rgba(76, 29, 149, 0.4), #1a1535, rgba(217, 70, 239, 0.15));
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--color-night-700);
+  border-radius: 0.75rem;
+  background: var(--color-night-800);
+  box-shadow: 6px 6px 0 var(--color-night-700);
 }
 
 .featured__title {
@@ -243,7 +240,7 @@
   font-size: 1.5rem;
   line-height: 1.25;
   font-weight: 800;
-  color: #fff;
+  color: var(--color-ink);
 }
 
 .featured__year {
@@ -252,17 +249,23 @@
   font-size: 3rem;
   line-height: 1;
   font-weight: 800;
+  color: var(--color-album-light);
 }
 
+/* Portada quadrada amb mida fixa perquè mai quedi estirada ni minúscula */
 .featured__cover {
+  flex: none;
+  width: 9rem;
+  overflow: hidden;
   transform: rotate(3deg);
-  border-radius: 1rem;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15), 0 25px 50px -12px rgba(109, 40, 217, 0.5);
+  border-radius: 0.5rem;
+  box-shadow: 5px 5px 0 var(--color-album);
 }
 
 .featured__img {
   display: block;
   aspect-ratio: 1;
+  object-fit: cover;
 }
 
 @media (min-width: 640px) {
@@ -271,15 +274,15 @@
     grid-template-columns: repeat(5, 1fr);
   }
 
-  .bio__photo { grid-column: span 2; }
+  .bio__photo {
+    grid-column: span 2;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-night-700);
+  }
 
   .bio__body {
     grid-column: span 3;
     padding: 2.25rem;
-  }
-
-  .bio__fade {
-    background: linear-gradient(to right, transparent, transparent, #1a1535);
   }
 
   .bio__name {

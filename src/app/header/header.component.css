@@ -2,16 +2,15 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(10, 8, 24, 0.7); /* sustituye por tu color night-950 */
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
+  border-top: 3px solid var(--color-album);
+  border-bottom: 1px solid var(--color-night-700);
+  background: var(--color-night-950);
 }
 
 .header__inner {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 0.875rem 1rem;
+  padding: 0.75rem 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -22,6 +21,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  text-decoration: none;
 }
 
 .header__title {
@@ -30,7 +30,12 @@
   line-height: 1.75rem;
   font-weight: 800;
   letter-spacing: 0.28em;
-  color: #fff;
+  color: var(--color-lilac-400);
+  transition: color 0.15s;
+}
+
+.header__logo:hover .header__title {
+  color: var(--color-lilac-200);
 }
 
 @media (min-width: 640px) {

@@ -1,3 +1,8 @@
+/* Àlbum de fotos · polaroids
+   Cada polaroid defineix la proporció de la seva foto (--ratio) i el punt
+   que no s'ha de tallar (--focus). Si una foto no queda bé, només cal
+   tocar aquests dos valors a la secció "Ajust per foto" de sota. */
+
 .album {
   max-width: 72rem;
   margin: 0 auto;
@@ -5,7 +10,7 @@
 }
 
 .album__header {
-  margin-bottom: 3rem;
+  margin-bottom: 3.5rem;
   text-align: center;
 }
 
@@ -14,47 +19,90 @@
 }
 
 .album__title {
+  margin: 0;
   font-family: var(--font-display, inherit);
   font-size: 2.25rem;
   line-height: 2.5rem;
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: #fff;
+  color: var(--color-ink);
 }
 
+/* ── Quadrícula ───────────────────────────────────────────────
+   Mòbil: 2 columnes. Escriptori: 4 columnes amb la foto gran a
+   l'esquerra (2×2), quatre quadrats a la dreta i dues de panoràmiques
+   a sota. No queden forats.                                       */
 .album__grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-auto-rows: 11rem;
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+  align-items: stretch;
 }
 
+/* ── Polaroid ─────────────────────────────────────────────── */
 .polaroid {
   --rot: 0deg;
-  --shift: 0;
+  --shift: 0px;
+  --ratio: 3 / 2;       /* proporció de la foto */
+  --focus: 50% 50%;     /* punt que es manté visible si cal retallar */
+  --paper: #f3f0fa;
+  --tape: var(--color-lilac-400);
 
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 0.5rem;
-  background: #f5f5f4;
-  color: #292524;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
-  transform: rotate(var(--rot)) translateY(var(--shift));
-  transition: box-shadow 0.15s;
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.25rem;
+  background: var(--paper);
+  color: var(--color-night-900);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 12px 18px -10px rgba(0, 0, 0, 0.75);
+  transform: translateY(var(--shift)) rotate(var(--rot));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Cinta adhesiva */
+.polaroid::before {
+  content: '';
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  z-index: 2;
+  width: 3.75rem;
+  height: 1.3rem;
+  background: var(--tape);
+  opacity: 0.9;
+  transform: translateX(-50%) rotate(-3deg);
 }
 
 .polaroid:hover {
   z-index: 10;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  transform: translateY(calc(var(--shift) - 6px)) rotate(0deg) scale(1.025);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 20px 26px -12px rgba(0, 0, 0, 0.85);
 }
 
+/* La foto omple SEMPRE el seu marc: ja no hi ha franges negres.
+   El component <app-image> hereta object-fit i object-position d'aquí. */
 .polaroid__photo {
   position: relative;
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
+  aspect-ratio: var(--ratio);
   overflow: hidden;
-  background: #000;
+  background: #d8d0ee;            /* color mentre carrega */
+  object-fit: cover;
+  object-position: var(--focus);
+}
+
+/* (La imatge es posiciona dins d'aquest marc des de styles.css, perquè
+   l'<img> pertany al component <app-image> i no al de la galeria.) */
+
+/* Fina línia interior perquè fotos amb fons blanc no es "mengin" el marc */
+.polaroid__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(19, 14, 38, 0.14);
 }
 
 .polaroid__caption {
@@ -62,53 +110,60 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.5rem 0.125rem 0.125rem;
+  padding: 0.5rem 0.125rem 0.25rem;
 }
 
 .polaroid__name {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
 }
 
 .polaroid__date {
   flex-shrink: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 500;
-  color: #78716c;
+  color: #6b6288;
 }
 
+/* ── Variants de mida ─────────────────────────────────────── */
 .polaroid--hero {
   grid-column: span 2;
-  grid-row: span 2;
+  --ratio: 3 / 2;
 }
 
-.polaroid--hero .polaroid__caption,
-.polaroid--wide .polaroid__caption {
-  padding: 0.5rem 0.25rem 0.125rem;
+.polaroid--hero .polaroid__name { font-size: 0.875rem; }
+.polaroid--hero .polaroid__date { font-size: 0.75rem; }
+
+/* "wide": només les dues últimes ocupen 2 columnes (panoràmiques).
+   Qualsevol altra "wide" es comporta com una polaroid normal. */
+.polaroid--wide:nth-last-child(-n + 2) {
+  grid-column: span 2;
+  --ratio: 16 / 9;
 }
 
-.polaroid--hero .polaroid__name,
-.polaroid--wide .polaroid__name {
-  font-size: 0.75rem;
-}
+.polaroid--wide:nth-last-child(-n + 2) .polaroid__name { font-size: 0.875rem; }
+.polaroid--wide:nth-last-child(-n + 2) .polaroid__date { font-size: 0.75rem; }
 
-.polaroid--hero .polaroid__date,
-.polaroid--wide .polaroid__date {
-  font-size: 0.6875rem;
-}
-
-.polaroid:nth-child(1) { --rot: -2deg; }
-.polaroid:nth-child(2) { --rot: 3deg; }
-.polaroid:nth-child(3) { --rot: -1deg; }
-.polaroid:nth-child(4) { --rot: -3deg; }
-.polaroid:nth-child(5) { --rot: 2deg; }
-.polaroid:nth-child(6) { --rot: 1deg; }
-.polaroid:nth-child(7) { --rot: -2deg; }
+/* ── Ajust per foto ───────────────────────────────────────────
+   1 Map of the Soul: 7  · fons blanc, grup centrat
+   2 ARIRANG             · grup assegut, interessa la part de dalt
+   3 2 Cool 4 Skool      · retall sobre fons blanc
+   4 You Never Walk Alone· parada d'autobús al centre
+   5 The Most Beautiful… · a ajustar si cal
+   6 2.0                 · fotograma de vídeo
+   7 Butter (ARMY)       · fotograma de vídeo                       */
+.polaroid:nth-child(1) { --rot: -1.5deg; --focus: 50% 35%; --tape: var(--color-lilac-400); }
+.polaroid:nth-child(2) { --rot: 2deg;    --focus: 50% 30%; --tape: var(--color-album); }
+.polaroid:nth-child(3) { --rot: -1deg;   --focus: 50% 20%; --tape: var(--color-blue-400); }
+.polaroid:nth-child(4) { --rot: 2.5deg;  --focus: 50% 55%; --tape: var(--color-lilac-300); }
+.polaroid:nth-child(5) { --rot: -2deg;   --focus: 50% 40%; --tape: var(--color-album); }
+.polaroid:nth-child(6) { --rot: 1deg;    --focus: 50% 40%; --tape: var(--color-lilac-500); }
+.polaroid:nth-child(7) { --rot: -1.5deg; --focus: 50% 40%; --tape: var(--color-blue-400); }
 
 @media (min-width: 640px) {
   .album { padding-top: 7rem; }
@@ -118,36 +173,29 @@
     line-height: 1;
   }
 
-  .album__grid {
-    grid-auto-rows: 14rem;
-    gap: 1.75rem;
-  }
+  .album__grid { gap: 2rem 1.75rem; }
 
-  .polaroid { padding: 0.75rem; }
+  .polaroid { padding: 0.75rem 0.75rem 0.375rem; }
 
-  .polaroid__caption { padding-top: 0.625rem; }
-  .polaroid__name { font-size: 0.75rem; }
-  .polaroid__date { font-size: 0.6875rem; }
-
-  .polaroid--hero .polaroid__caption,
-  .polaroid--wide .polaroid__caption { padding-top: 0.75rem; }
-
-  .polaroid--hero .polaroid__name,
-  .polaroid--wide .polaroid__name { font-size: 0.875rem; }
-
-  .polaroid--hero .polaroid__date,
-  .polaroid--wide .polaroid__date { font-size: 0.75rem; }
+  .polaroid__caption { padding-top: 0.75rem; }
+  .polaroid__name { font-size: 0.8125rem; }
+  .polaroid__date { font-size: 0.75rem; }
 }
 
 @media (min-width: 768px) {
   .album__grid {
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 16rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .polaroid--wide { grid-column: span 2; }
+  /* La foto gran ocupa 2 files; els 4 quadrats es reparteixen a la dreta */
+  .polaroid--hero { grid-row: span 2; }
 
-  .polaroid:nth-child(3) { --shift: 0.75rem; }
-  .polaroid:nth-child(4) { --shift: -0.5rem; }
-  .polaroid:nth-child(7) { --shift: -0.25rem; }
+  /* Petits "salts" per donar aspecte de collage */
+  .polaroid:nth-child(3) { --shift: 0.5rem; }
+  .polaroid:nth-child(4) { --shift: -0.35rem; }
+  .polaroid:nth-child(5) { --shift: 0.35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid { transition: none; }
 }
