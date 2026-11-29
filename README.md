@@ -1,59 +1,113 @@
-# P3Ex2
+# BTS · Web amb contingut multimèdia en Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.3.
+Web sobre BTS (Bangtan Sonyeondan) feta amb Angular. Inclou una pàgina d'inici, una galeria de fotos, una pàgina de membres amb fitxa individual, reproductor d'àudio i reproductor de vídeo.
 
-## Development server
+Exercici 2 · *Integració i optimització de contingut multimèdia en Angular*.
 
-To start a local development server, run:
+## Com executar-lo
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Requisits: Node.js i npm.
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Obre `http://localhost:4200`.
+
+## Pàgines
+
+| Ruta | Contingut |
+| --- | --- |
+| `/` | Presentació del grup, galeria de fotos (polaroids) i dos vídeos |
+| `/integrants` | Targetes dels 7 membres; en triar-ne un s'obre la seva fitxa amb biografia, àudio de l'àlbum, vídeo i àlbum destacat |
+
+## Estructura del projecte
+
+```
+src/app/
+├── gallery/           GalleryComponent: galeria d'imatges
+├── image/             ImageComponent: <picture> amb AVIF + WebP
+├── audioPlayer/       AudioPlayerComponent: reproductor d'àudio
+├── video-player/      VideoPlayerComponent: reproductor de vídeo
+├── home/              Pàgina d'inici
+├── integrans/         Llista de membres i fitxa (info-integrant, portada-integrant)
+├── header/ footer/    Capçalera, navegació i peu
+└── app.component.*    Component principal amb el router
+public/
+├── img/{grupales,integrants,discos}/   Imatges en AVIF i WebP
+├── music/                               Àudio en MP3 i OGG
+└── videos/                              Vídeo en MP4 i WebM + subtítols .vtt
+```
+
+Tots els components són *standalone*, cadascun amb els seus fitxers `.ts` i `.html` (i `.css` quan té estils propis). Els estils globals, la paleta i les utilitats són a `src/styles.css` (Tailwind CSS v4).
+
+## Contingut multimèdia
+
+### Imatges (`GalleryComponent` + `ImageComponent`)
+
+- **Formats:** cada imatge existeix en **AVIF** i **WebP**. `ImageComponent` genera un `<picture>` amb una font AVIF i, com a alternativa, la imatge WebP.
+- **Responsive:** la galeria usa `srcset` amb descriptors d'ample i `sizes`. Hi ha una versió petita (`nom-400.avif/webp`) i l'original, de manera que el navegador tria la que li convé segons la pantalla.
+- **Accessibilitat:** totes les imatges porten `alt` descriptiu.
+- **Càrrega:** les imatges de la primera pantalla porten l'atribut `eager` (càrrega immediata); la resta, `loading="lazy"`.
+- **Ordre:** les imatges són a la carpeta d'estàtics `public/img`.
+
+Ús del component:
+
+```html
+<app-image
+  nom="grupales/2020"
+  ample="800"
+  amples="400"
+  sizes="(min-width: 768px) 50vw, 100vw"
+  eager
+  alt="Descripció de la imatge"/>
+```
+
+Per crear les versions de 400 px d'ample amb el script del projecte:
 
 ```bash
-ng generate --help
+npm i --no-save sharp
+node redimensiona.mjs public/img/grupales
 ```
 
-## Building
+### Àudio (`AudioPlayerComponent`)
 
-To build the project run:
+- Dues fonts, **OGG** i **MP3**, amb elements `<source>`.
+- `controls` natius i `preload="none"`.
+- Missatge alternatiu amb enllaç de descàrrega per a navegadors sense suport.
+- Sense reproducció automàtica.
 
-```bash
-ng build
-```
+### Vídeo (`VideoPlayerComponent`)
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- Dues fonts, **MP4** i **WebM**.
+- `controls` i `preload="none"`.
+- Subtítols **WebVTT** amb l'element `<track>`.
+- **Càrrega diferida:** un `IntersectionObserver` assigna les fonts només quan el vídeo s'apropa a la zona visible. Si el navegador no el suporta, es carreguen directament.
+- Missatge alternatiu per a navegadors sense suport de vídeo.
+- Sense reproducció automàtica.
 
-## Running unit tests
+## Compatibilitat
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Taula orientadora. Cal consultar-la i contrastar-la a [Can I Use](https://caniuse.com/).
 
-```bash
-ng test
-```
+| Recurs | Suport | Alternativa al projecte |
+| --- | --- | --- |
+| AVIF | Navegadors moderns; els més antics no el suporten | Imatge WebP dins del mateix `<picture>` |
+| WebP | Tots els navegadors actuals | — |
+| OGG (àudio) | No és universal; Safari històricament no el suporta | MP3 com a segona font |
+| MP3 | Universal | — |
+| WebM (vídeo) | Navegadors moderns | MP4 com a segona font |
+| MP4 (vídeo) | Universal | — |
+| `<track>` / WebVTT | Navegadors moderns | — |
+| `IntersectionObserver` | Navegadors moderns | Càrrega directa si no existeix |
 
-## Running end-to-end tests
+## Accessibilitat
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Text alternatiu a totes les imatges.
+- Controls de reproducció natius i visibles a l'àudio i al vídeo.
+- Subtítols als vídeos.
+- Cap reproducció automàtica.
+- Atributs `lang` a la pàgina (`ca`) i als textos en coreà.
+- La rotació del vinil respecta `prefers-reduced-motion`.
+- Disseny pla amb contrast alt: text clar sobre fons fosc, en tons lila i blau, amb el vermell com a color d'accent.
