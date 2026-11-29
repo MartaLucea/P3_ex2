@@ -91,6 +91,13 @@
   text-align: center;
 }
 
+/* <app-audio-player> és un element sense mida pròpia: dins del flex centrat
+   s'encongia a 0 d'ample i l'àudio no es veia. Ara ocupa tot l'ample. */
+.player app-audio-player {
+  display: block;
+  width: 100%;
+}
+
 .player__info .kicker {
   margin: 0 0 0.25rem;
 }

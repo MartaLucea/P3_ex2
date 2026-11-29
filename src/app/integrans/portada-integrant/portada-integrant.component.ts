@@ -4,6 +4,7 @@ import { ImageComponent } from '../../image/image.component';
 @Component({
   imports: [ImageComponent],
   selector: 'app-portada-integrant',
+  styleUrl: './portada-integrant.component.css',
   templateUrl: './portada-integrant.component.html',
 })
 export class PortadaIntegrantComponent {

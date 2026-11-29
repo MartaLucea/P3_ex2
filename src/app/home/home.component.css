@@ -21,12 +21,17 @@
 
 .hero__intro {
   text-align: center;
+  /* Permet mesurar el títol segons l'ample de la seva columna (unitats cqw) */
+  container-type: inline-size;
 }
 
+/* Syne ExtraBold és molt ampla: "BTS" fa ~3,15 vegades la mida de la lletra.
+   Amb 31cqw ocupa ~98% de la columna, així mai se surt ni el tapa el panell. */
 .hero__bts {
   display: block;
+  white-space: nowrap;
   font-family: var(--font-display, inherit);
-  font-size: clamp(6rem, 22vw, 11rem);
+  font-size: min(31cqw, 9rem);
   line-height: 0.85;
   font-weight: 800;
   letter-spacing: -0.05em;

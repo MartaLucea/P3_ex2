@@ -60,20 +60,6 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Cinta adhesiva */
-.polaroid::before {
-  content: '';
-  position: absolute;
-  top: -0.7rem;
-  left: 50%;
-  z-index: 2;
-  width: 3.75rem;
-  height: 1.3rem;
-  background: var(--tape);
-  opacity: 0.9;
-  transform: translateX(-50%) rotate(-3deg);
-}
-
 .polaroid:hover {
   z-index: 10;
   transform: translateY(calc(var(--shift) - 6px)) rotate(0deg) scale(1.025);
