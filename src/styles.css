@@ -78,14 +78,10 @@
   }
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Imatges que omplen el seu marc
-   <app-image> és un element en línia amb un <figure><img> a dins,
-   i per això la foto no s'estirava fins a la vora (apareixien franges
-   negres). Aquí fem que el component ompli el marc i que la foto
-   hereti object-fit / object-position del contenidor, així cada marc
-   pot triar com s'adapta la seva foto.
-   ────────────────────────────────────────────────────────────── */
+/* <app-image> pinta <picture> (AVIF + WebP): que no afecti el disseny */
+app-image picture {
+  display: contents;
+}
 
 /* Marcs on el host <app-image> ocupa tot el marc */
 .polaroid__photo,

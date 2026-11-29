@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
+import { booleanAttribute, Component, Input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -10,4 +10,22 @@ export class ImageComponent {
   @Input() ample: string = '';
   @Input() altura: string = '';
   @Input() alt: string = '';
+  @Input() amples: string = '';
+  @Input() sizes: string = '';
+  @Input({ transform: booleanAttribute }) eager = false;
+
+  get srcsetAvif(): string {
+    return this.srcset('avif');
+  }
+
+  get srcsetWebp(): string {
+    return this.srcset('webp');
+  }
+
+  private srcset(format: string): string {
+    if (!this.amples) {
+      return `/img/${this.nom}.${format}`;
+    }
+    return `/img/${this.nom}-${this.amples}.${format} ${this.amples}w, /img/${this.nom}.${format} ${this.ample}w`;
+  }
 }

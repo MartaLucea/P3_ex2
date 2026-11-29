@@ -13,6 +13,7 @@
             class="player__cover"
             [nom]="'discos/'+integrant.portadaAlbumFamoso"
             ample="100"
+            eager
             [alt]="'Portada del album ' + integrant.infoAlbum.nom"/>
           <span aria-hidden="true" class="player__hole"></span>
         </div>
@@ -34,6 +35,7 @@
             class="bio__img"
             [nom]="'integrants/'+integrant.foto"
             ample="600"
+            eager
             [alt]="'Foto de ' + integrant.nom"/>
           <div aria-hidden="true" class="bio__fade"></div>
         </div>

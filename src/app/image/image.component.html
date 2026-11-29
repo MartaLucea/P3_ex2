@@ -1,10 +1,13 @@
 <figure>
-  <img
-    #imatge
-    [src]="'/img/'+nom+'.webp'"
-    [width]="ample"
-    [height]="altura"
-    [alt]="alt"
-    loading="lazy"
-  />
+  <picture>
+    <source type="image/avif" [attr.srcset]="srcsetAvif" [attr.sizes]="sizes || null" />
+    <source type="image/webp" [attr.srcset]="srcsetWebp" [attr.sizes]="sizes || null" />
+    <img
+      [attr.loading]="eager ? 'eager' : 'lazy'"
+      [src]="'/img/' + nom + '.webp'"
+      [attr.width]="ample || null"
+      [attr.height]="altura || null"
+      [alt]="alt"
+    />
+  </picture>
 </figure>
