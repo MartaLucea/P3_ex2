@@ -40,7 +40,7 @@ public/
 └── videos/                              Vídeo en MP4 i WebM + subtítols .vtt
 ```
 
-Tots els components són *standalone*, cadascun amb els seus fitxers `.ts` i `.html` (i `.css` quan té estils propis). Els estils globals, la paleta i les utilitats són a `src/styles.css` (Tailwind CSS v4).
+Tots els components són *standalone*, cadascun amb els seus fitxers `.ts` i `.html` (i `.css` quan té estils propis). Els estils globals, la paleta i les utilitats són a `src/styles.css`.
 
 ## Contingut multimèdia
 
