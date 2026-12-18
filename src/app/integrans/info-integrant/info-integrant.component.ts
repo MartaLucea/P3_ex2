@@ -12,6 +12,5 @@ import { ImageComponent } from '../../image/image.component';
 })
 export class InfoIntegrantComponent {
   @Input({ required: true }) integrant!: Integrant;
-
   
 }

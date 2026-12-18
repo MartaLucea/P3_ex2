@@ -3,7 +3,22 @@
   <div aria-hidden="true" class="hero__glow hero__glow--album"></div>
 
   <div class="hero__grid">
-
+    <div class="hero__navigation col-span-full flex justify-center gap-3">
+      <button
+        class="rounded-lg border border-night-700 bg-night-900 px-5 py-2.5 font-sans font-semibold text-lilac-200 hover:bg-night-800 hover:text-ink"
+        type="button"
+        (click)="video.focus()"
+      >
+        Videos
+      </button>
+      <button
+        class="rounded-lg border border-night-700 bg-night-900 px-5 py-2.5 font-sans font-semibold text-lilac-200 hover:bg-night-800 hover:text-ink"
+        type="button"
+        (click)="fotos.focus()"
+      >
+        Fotos
+      </button>
+    </div>
     <div class="hero__intro">
       <h1 id="header">
         <span class="hero__bts text-gradient">BTS</span>
@@ -34,12 +49,13 @@
         <p class="panel__text">
           BTS, també coneguts com a Bangtan Sonyeondan, és un grup sud-coreà format per set membres
           (RM, Jin, Suga, J-Hope, Jimin, V i Jungkook) que ha redefinit el panorama musical global.
-          Van debutar l'any 2013 sota el segell Big Hit Entertainment amb un estil marcadament hip-hop
-          i lletres que denunciaven les pressions socials sobre els joves. Amb el temps, la seva música
-          ha evolucionat cap a una fusió de gèneres, explorant temes profunds com l'amor propi, la salut
-          mental i la superació personal. Gràcies al suport incondicional del seu exèrcit de fans,
-          conegut com a ARMY, BTS s'ha convertit en el primer grup de K-pop a liderar les llistes de vendes
-          mundials i a parlar davant les Nacions Unides, transformant-se en autèntics icones culturals del segle XXI.
+          Van debutar l'any 2013 sota el segell Big Hit Entertainment amb un estil marcadament
+          hip-hop i lletres que denunciaven les pressions socials sobre els joves. Amb el temps, la
+          seva música ha evolucionat cap a una fusió de gèneres, explorant temes profunds com l'amor
+          propi, la salut mental i la superació personal. Gràcies al suport incondicional del seu
+          exèrcit de fans, conegut com a ARMY, BTS s'ha convertit en el primer grup de K-pop a
+          liderar les llistes de vendes mundials i a parlar davant les Nacions Unides,
+          transformant-se en autèntics icones culturals del segle XXI.
         </p>
 
         <ul class="members" aria-label="Membres de BTS">
@@ -54,10 +70,11 @@
       </div>
     </div>
   </div>
+  <section class="album" aria-labelledby="galeria-titol" tabindex="-1" #fotos>
+    <app-gallery />
+  </section>
 
-  <app-gallery/>
-
-  <section class="videos" aria-labelledby="videos-titol">
+  <section class="videos" aria-labelledby="videos-titol" tabindex="-1" #video>
     <header class="videos__header">
       <p class="kicker">Directe al gra</p>
       <h2 id="videos-titol" class="videos__title">
@@ -68,18 +85,17 @@
     <div class="videos__grid">
       <figure class="videos__item">
         <div class="videos__frame">
-          <app-video-player nom="BUTTER"/>
+          <app-video-player nom="BUTTER" />
         </div>
-        <figcaption class="videos__caption">Butter · BUTTER · 2021 </figcaption>
+        <figcaption class="videos__caption">Butter · BUTTER · 2021</figcaption>
       </figure>
 
       <figure class="videos__item">
         <div class="videos__frame">
-          <app-video-player nom="2-0"/>
+          <app-video-player nom="2-0" />
         </div>
         <figcaption class="videos__caption">2.0 · ARIRANG · 2026</figcaption>
       </figure>
     </div>
   </section>
-
 </section>
