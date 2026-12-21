@@ -173,3 +173,349 @@ app-image picture {
   outline: 2px solid var(--color-lilac-300);
   outline-offset: 3px;
 }
+
+.progress__time {
+  min-width: 4rem;
+}
+
+/* ── Targeta de reproductor ───────────────────────────────── */
+.player {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-night-700);
+  border-radius: 0.75rem;
+  background: var(--color-night-900);
+  box-shadow: 6px 6px 0 var(--color-blue-700);
+}
+
+.player__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--color-night-700);
+}
+
+.player__title {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+/* El marc del vídeo ara viu dins la targeta */
+.player .videos__frame {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.player__bar {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-top: 1px solid var(--color-night-700);
+}
+
+.player__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tag {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--color-lilac-400);
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-lilac-300);
+}
+
+.tag--album {
+  border-color: var(--color-album);
+  color: var(--color-album-light);
+}
+
+/* ── Progrés ──────────────────────────────────────────────── */
+.progress {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.progress__time {
+  min-width: 2.5rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-lilac-300);
+}
+
+.progress__time:last-child {
+  text-align: right;
+  color: var(--color-ink-muted);
+}
+
+.volume {
+  width: 6rem;
+}
+
+/* ── Selector segmentat (velocitat) ───────────────────────── */
+.seg {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--color-night-700);
+  border-radius: 0.5rem;
+  background: var(--color-night-800);
+}
+
+.seg__btn {
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-right: 1px solid var(--color-night-700);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.seg__btn:last-child {
+  border-right: 0;
+}
+
+.seg__btn:hover {
+  color: var(--color-ink);
+}
+
+.seg__btn[aria-pressed='true'] {
+  background: var(--color-lilac-600);
+  color: #fff;
+}
+
+/* ── Nota "Sabies que…" ───────────────────────────────────── */
+.note {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-night-700);
+  border-left: 4px solid var(--color-blue-400);
+  border-radius: 0.5rem;
+  background: var(--color-night-800);
+}
+
+.note__label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-blue-300);
+}
+
+.note__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6rem;
+  color: var(--color-lilac-50);
+}
+
+/* ── Capítols ─────────────────────────────────────────────── */
+.chapters__label {
+  margin: 0 0 0.5rem;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.chapters__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--color-night-700);
+  border-left: 4px solid var(--color-lilac-500);
+  border-radius: 0.5rem;
+  background: var(--color-night-800);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.chapter:hover:not(:disabled) {
+  border-color: var(--color-album);
+  background: var(--color-night-700);
+}
+
+.chapter:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.chapter__time {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-lilac-300);
+}
+
+.chapter__name {
+  font-family: var(--font-display, inherit);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* ── Pregunta ─────────────────────────────────────────────── */
+.quiz {
+  position: relative;
+  padding: 1.5rem 1.25rem 1.25rem;
+  border: 1px solid var(--color-night-700);
+  border-radius: 0.75rem;
+  background: var(--color-night-800);
+  box-shadow: 4px 4px 0 var(--color-album);
+}
+
+.quiz__line {
+  position: absolute;
+  top: -1px;
+  left: 1.25rem;
+  width: 3rem;
+  height: 4px;
+  background: var(--color-album);
+}
+
+.quiz__title {
+  margin: 0.75rem 0 1rem;
+  font-family: var(--font-display, inherit);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.quiz__options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.quiz__options .btn {
+  padding-block: 0.75rem;
+  font-family: var(--font-display, inherit);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.feedback {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-night-700);
+  border-left: 4px solid var(--color-album);
+  border-radius: 0.5rem;
+  background: var(--color-night-800);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-lilac-50);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg__btn,
+  .chapter { transition: none; }
+}
+
+.videos {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 0;
+}
+
+.videos__header {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.videos__header .kicker {
+  margin-bottom: 1rem;
+}
+
+.videos__title {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+.videos__grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.videos__item {
+  margin: 0;
+}
+
+.videos__frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--color-night-700);
+  border-radius: 0.75rem;
+  background: #000;
+  box-shadow: 6px 6px 0 var(--color-blue-700);
+}
+
+.videos__caption {
+  margin-top: 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+@media (min-width: 640px) {
+  .videos__title {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .videos__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+}

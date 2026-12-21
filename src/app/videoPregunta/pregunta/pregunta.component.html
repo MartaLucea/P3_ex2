@@ -1,0 +1,11 @@
+<div class="quiz" role="group" [attr.aria-label]="pregunta()">
+  <span aria-hidden="true" class="quiz__line"></span>
+  <p class="kicker">Pausa · Pregunta</p>
+  <h3 class="quiz__title">{{ pregunta() }}</h3>
+
+  <div class="quiz__options">
+    <button class="btn" type="button" (click)="respondre('6')">6</button>
+    <button class="btn" type="button" (click)="respondre('7')">7</button>
+    <button class="btn" type="button" (click)="respondre('8')">8</button>
+  </div>
+</div>

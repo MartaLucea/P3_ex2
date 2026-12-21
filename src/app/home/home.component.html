@@ -1,7 +1,6 @@
 <section class="hero">
-  <div aria-hidden="true" class="hero__glow hero__glow--violet"></div>
-  <div aria-hidden="true" class="hero__glow hero__glow--album"></div>
-
+  <app-llistaAudio/>
+  
   <div class="hero__grid">
     <div class="hero__navigation col-span-full flex justify-center gap-3">
       <button
@@ -83,19 +82,9 @@
     </header>
 
     <div class="videos__grid">
-      <figure class="videos__item">
-        <div class="videos__frame">
-          <app-video-player nom="BUTTER" />
-        </div>
-        <figcaption class="videos__caption">Butter · BUTTER · 2021</figcaption>
-      </figure>
+      <app-videoInteractiu/>
 
-      <figure class="videos__item">
-        <div class="videos__frame">
-          <app-video-player nom="2-0" />
-        </div>
-        <figcaption class="videos__caption">2.0 · ARIRANG · 2026</figcaption>
-      </figure>
+      <app-videoPregunta/>
     </div>
   </section>
 </section>

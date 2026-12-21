@@ -1,0 +1,84 @@
+<figure class="player">
+  <header class="player__head">
+    <h3 class="player__title">2.0</h3>
+    <span class="tag tag--album">ARIRANG · 2026</span>
+  </header>
+
+  <div class="videos__frame">
+    <video
+      #videoPlayer
+      preload="metadata"
+      [controls]="!preguntaVisible()"
+      (timeupdate)="comprovarTemps(videoPlayer)"
+      (loadedmetadata)="errorVideo.set(false)"
+    >
+      <source data-format="webm" type="video/webm" src="/videos/2-0.webm" />
+      <source data-format="mp4" type="video/mp4" src="/videos/2-0.mp4" (error)="errorVideo.set(true)" />
+      <track kind="captions" [src]="'/videos/2-0.vtt'" srclang="es" label="Español" default />
+      <p>El teu navegador no admet el vídeo.</p>
+    </video>
+  </div>
+
+  @if (!errorVideo()){
+  <div class="player__bar">
+    @if (preguntaVisible()) {
+      <app-pregunta
+        [pregunta]="'Quants integrants conformen BTS?'"
+        (respostaSeleccionada)="respondre(videoPlayer, $event)"
+      ></app-pregunta>
+    }
+
+    @if (darreraResposta()) {
+      <p class="feedback" role="status">{{ darreraResposta() }}</p>
+    }
+
+    @if (missatge()) {
+      <aside class="note" role="status">
+        <span class="note__label">Sabies que…</span>
+        <p class="note__text">{{ missatge() }}</p>
+      </aside>
+    }
+
+    <nav class="chapters" aria-label="Capítols del vídeo">
+      <p class="chapters__label">Capítols</p>
+      <ul class="chapters__list">
+        <li>
+          <button
+            class="chapter"
+            type="button"
+            [disabled]="preguntaVisible()"
+            (click)="adelantar(videoPlayer, 40); videoPlayer.play()"
+          >
+            <span class="chapter__time">0:40</span>
+            <span class="chapter__name">Inici</span>
+          </button>
+        </li>
+        <li>
+          <button
+            class="chapter"
+            type="button"
+            [disabled]="preguntaVisible()"
+            (click)="adelantar(videoPlayer, 144); videoPlayer.play()"
+          >
+            <span class="chapter__time">2:24</span>
+            <span class="chapter__name">Ascensor</span>
+          </button>
+        </li>
+        <li>
+          <button
+            class="chapter"
+            type="button"
+            [disabled]="preguntaVisible()"
+            (click)="adelantar(videoPlayer, 224); videoPlayer.play()"
+          >
+            <span class="chapter__time">3:44</span>
+            <span class="chapter__name">Crèdits</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+}@else {
+    <p class="feedback" role="alert">No s'ha pogut carregar el vídeo.</p>
+  }
+</figure>

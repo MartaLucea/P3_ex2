@@ -1,0 +1,77 @@
+<section class="audio" aria-labelledby="audio-titol">
+  <div class="audio__card">
+    <span aria-hidden="true" class="audio__line"></span>
+
+    <div class="audio__now">
+      <p class="kicker">Ara sona</p>
+      <h2 id="audio-titol" class="audio__title">{{ nom(pistaActual()) }}</h2>
+
+      <dl class="audio__info">
+        <div class="audio__info-item">
+          <dt>Nom</dt>
+          <dd>{{ nom(pistaActual()) }}</dd>
+        </div>
+        <div class="audio__info-item">
+          <dt>Llançament</dt>
+          <dd>{{ dataLlancament(pistaActual()) }}</dd>
+        </div>
+      </dl>
+
+      <audio
+        #reproductor
+        [src]="pistaActual()"
+        controls
+        (ended)="seguent(reproductor)"
+        (canplay)="reproduirPendent(reproductor)"
+      ></audio>
+
+      <div class="audio__nav">
+  <button class="nav-btn" type="button" (click)="anterior(reproductor)">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+      <rect x="4" y="5" width="3" height="14" />
+      <path d="M20 5v14L9 12z" />
+    </svg>
+    <span>Anterior</span>
+  </button>
+
+  <button class="nav-btn" type="button" (click)="seguent(reproductor)">
+    <span>Següent</span>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+      <path d="M4 5v14l11-7z" />
+      <rect x="17" y="5" width="3" height="14" />
+    </svg>
+  </button>
+</div>
+
+      @if (avis()) {
+        <p class="audio__avis" role="status">{{ avis() }}</p>
+      }
+    </div>
+
+    <div class="audio__list">
+      <p class="audio__list-label">Cançons · {{ pistes.length }}</p>
+
+      <ul class="tracks">
+        @for (pista of pistes; track pista) {
+          <li>
+            <button
+              class="track"
+              type="button"
+              [attr.aria-current]="$index === indexPista() ? 'true' : null"
+              (click)="seleccionar(reproductor, $index)"
+            >
+              <span class="track__num">{{ $index + 1 }}</span>
+              <span class="track__text">
+                <span class="track__name">{{ nom(pista) }}</span>
+                <span class="track__date">{{ dataLlancament(pista) }}</span>
+              </span>
+              @if ($index === indexPista()) {
+                <span class="tag tag--album">Activa</span>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
